@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>QuickDrop - Home</title>
+  <link rel="stylesheet" href="css/theme.css" />
+  <style>
+    .home-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 18px 104px;
+    }
+
+    /* சின்ன QuickDrop ஹெட்டர் + ஏரியா ஸ்விட்சர் */
+    .home-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-left img {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      object-fit: cover;
+    }
+
+    .brand-small {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+
+    .brand-small span { color: var(--gold); }
+
+    .area-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 2px;
+      background: none;
+      border: none;
+      color: var(--text-gray);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .notif-dot {
+      position: absolute;
+      top: 8px;
+      right: 9px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--red);
+    }
+
+    .greeting {
+      margin-top: 18px;
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .greeting span { color: var(--gold); }
+
+    /* சர்ச் பார் */
+    .search-bar {
+      margin-top: 14px;
+      height: 50px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      padding: 5px 6px 5px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .search-bar input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text-white);
+      font-size: 14px;
+    }
+
+    .search-bar input::placeholder { color: #6c6c7a; }
+
+    .search-go {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, var(--orange), var(--red));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    /* கேட்டகிரிஸ் */
+    .cat-row {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+
+    .cat-btn {
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      color: var(--text-gray);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .cat-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .cat-btn.active { color: var(--gold); }
+    .cat-btn.active .cat-icon {
+      background: #2b1507;
+      border-color: var(--gold);
+      box-shadow: 0 6px 18px rgba(255, 179, 0, 0.2);
+    }
+
+    /* Express Delivery பேனர் */
+    .promo-banner {
+      margin-top: 18px;
+      border-radius: 20px;
+      padding: 18px;
+      background: linear-gradient(125deg, #7a0909 0%, #c82800 55%, #ff8c00 100%);
+      border: 1px solid rgba(255, 179, 0, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .promo-tag {
+      display: inline-block;
+      background: var(--gold);
+      color: #08080a;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 99px;
+      text-transform: uppercase;
+    }
+
+    .promo-banner h3 {
+      margin-top: 8px;
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .promo-banner p {
+      margin-top: 4px;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .promo-badge {
+      width: 60px;
+      height: 60px;
+      border-radius: 18px;
+      background: rgba(8, 8, 10, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .promo-badge strong { font-size: 18px; color: var(--gold); }
+    .promo-badge span { font-size: 10px; color: #fff; }
+
+    /* Top Picks */
+    .section-head {
+      margin-top: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .section-head h3 { font-size: 17px; font-weight: 800; }
+    .section-head span { font-size: 12px; color: var(--gold); font-weight: 700; }
+
+    .picks-grid {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .item-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .item-visual {
+      height: 86px;
+      border-radius: 12px;
+      background: radial-gradient(circle at center, #2d180a, #101014);
+      border: 1px solid #2b211a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .item-badge {
+      position: absolute;
+      top: 7px;
+      left: 7px;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--orange);
+      color: #fff;
+    }
+
+    .item-title { font-size: 14px; font-weight: 700; }
+    .item-cat { font-size: 11px; color: var(--text-gray); margin-top: 2px; }
+
+    .item-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: auto;
+    }
+
+    .item-price { font-size: 15px; font-weight: 800; color: var(--gold); }
+
+    .add-btn {
+      height: 30px;
+      padding: 0 12px;
+      border-radius: 9px;
+      border: 1px solid var(--gold);
+      background: rgba(255, 179, 0, 0.12);
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* கார்ட் பார் */
+    .cart-toast {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 78px;
+      background: linear-gradient(135deg, var(--orange), var(--red));
+      border-radius: 14px;
+      padding: 12px 16px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 10px 30px rgba(255, 85, 0, 0.4);
+      z-index: 15;
+    }
+
+    .cart-toast.show { display: flex; }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      height: 60px;
+      background: rgba(20, 20, 25, 0.96);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      align-items: center;
+      z-index: 20;
+    }
+
+    .nav-item {
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      color: var(--text-gray);
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .nav-item.active { color: var(--gold); }
+  </style>
+</head>
+<body>
+  <main class="app-shell">
+    <div class="home-scroll">
+      <!-- ஹெட்டர் -->
+      <header class="home-header">
+        <div class="brand-left">
+          <img src="assets/qlogo.png" alt="QuickDrop" />
+          <div>
+            <div class="brand-small">Quick<span>Drop</span></div>
+            <button class="area-trigger" id="areaTrigger" type="button">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFB300" stroke-width="2.4">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              <span id="areaLabel">குடவாசல்</span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                <path d="m6 9 6 6 6-6"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button class="icon-circle" type="button" aria-label="Notifications">
+            <span class="notif-dot"></span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+            </svg>
+          </button>
+          <button class="icon-circle" id="profileBtn" type="button" aria-label="Profile">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFB300" stroke-width="2">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="greeting">Hi <span id="userName">Guest</span>, what do you need?</div>
+
+      <!-- சர்ச் பார் -->
+      <div class="search-bar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9A9AA6" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/>
+          <path d="m21 21-4.3-4.3"/>
+        </svg>
+        <input type="text" id="searchInput" placeholder="Search food, groceries, medicine..." />
+        <button class="search-go" type="button" aria-label="Search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5">
+            <path d="M5 12h14M13 5l7 7-7 7"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- கேட்டகிரிஸ் -->
+      <div class="cat-row" id="catRow"></div>
+
+      <!-- Express பேனர் -->
+      <section class="promo-banner">
+        <div>
+          <span class="promo-tag">Express Delivery</span>
+          <h3>Get it in Minutes!</h3>
+          <p>Quick. Reliable. Always in Kudavasal.</p>
+        </div>
+        <div class="promo-badge">
+          <strong>15</strong>
+          <span>MINS</span>
+        </div>
+      </section>
+
+      <!-- Top Picks -->
+      <div class="section-head">
+        <h3>Top Picks for You</h3>
+        <span id="itemCount">6 items</span>
+      </div>
+
+      <div class="picks-grid" id="picksGrid"></div>
+    </div>
+
+    <!-- கார்ட் பார் -->
+    <div class="cart-toast" id="cartToast">
+      <span id="cartSummary">1 item • ₹149</span>
+      <span>View Cart →</span>
+    </div>
+
+    <!-- Bottom Nav -->
+    <nav class="bottom-nav">
+      <button class="nav-item active" type="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+        </svg>
+        Home
+      </button>
+      <button class="nav-item" type="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="7" height="7" rx="1"/>
+          <rect x="14" y="3" width="7" height="7" rx="1"/>
+          <rect x="14" y="14" width="7" height="7" rx="1"/>
+          <rect x="3" y="14" width="7" height="7" rx="1"/>
+        </svg>
+        Orders
+      </button>
+      <button class="nav-item" type="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="9" cy="9" r="2"/>
+          <circle cx="15" cy="15" r="2"/>
+          <path d="M19 5 5 19"/>
+        </svg>
+        Offers
+      </button>
+      <button class="nav-item" type="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 18v-6a9 9 0 0 1 18 0v6"/>
+          <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>
+        </svg>
+        Support
+      </button>
+    </nav>
+  </main>
+
+  <script>
+    document.getElementById("userName").textContent = sessionStorage.getItem("qd_name") || "Friend";
+    document.getElementById("areaLabel").textContent = sessionStorage.getItem("qd_area") || "குடவாசல்";
+
+    document.getElementById("areaTrigger").addEventListener("click", () => {
+      window.location.href = "area.html";
+    });
+
+    const categories = [
+      { id: "All", label: "All", icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>` },
+      { id: "Food", label: "Food", icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>` },
+      { id: "Groceries", label: "Grocery", icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8h12l-1 11H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>` },
+      { id: "Medicine", label: "Meds", icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg>` },
+      { id: "Cakes", label: "Cakes", icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 13h16v7H4z"/><path d="M12 6v4"/></svg>` }
+    ];
+
+    const products = [
+      { name: "Chicken Biryani", cat: "Food", price: 179, tag: "Best" },
+      { name: "Crispy Burger", cat: "Food", price: 99, tag: "Hot" },
+      { name: "Cheese Pizza", cat: "Food", price: 149, tag: "Popular" },
+      { name: "Fresh Veggies Pack", cat: "Groceries", price: 120, tag: "Fresh" },
+      { name: "First-Aid Essentials", cat: "Medicine", price: 85, tag: "24/7" },
+      { name: "Black Forest Cake", cat: "Cakes", price: 349, tag: "Sweet" }
+    ];
+
+    let activeCat = "All";
+    let searchTerm = "";
+    let cartCount = 0;
+    let cartTotal = 0;
+
+    const catRow = document.getElementById("catRow");
+    const picksGrid = document.getElementById("picksGrid");
+    const itemCount = document.getElementById("itemCount");
+    const cartToast = document.getElementById("cartToast");
+    const cartSummary = document.getElementById("cartSummary");
+
+    function renderCats() {
+      catRow.innerHTML = categories.map(c => `
+        <button type="button" class="cat-btn ${activeCat === c.id ? "active" : ""}" data-cat="${c.id}">
+          <div class="cat-icon">${c.icon}</div>
+          <span>${c.label}</span>
+        </button>
+      `).join("");
+
+      catRow.querySelectorAll(".cat-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeCat = btn.dataset.cat;
+          renderCats();
+          renderItems();
+        });
+      });
+    }
+
+    function renderItems() {
+      const filtered = products.filter(p => {
+        const matchCat = activeCat === "All" || p.cat === activeCat;
+        const matchText = p.name.toLowerCase().includes(searchTerm) || p.cat.toLowerCase().includes(searchTerm);
+        return matchCat && matchText;
+      });
+
+      itemCount.textContent = `${filtered.length} items`;
+
+      picksGrid.innerHTML = filtered.map(p => `
+        <div class="item-card">
+          <div class="item-visual">
+            <span class="item-badge">${p.tag}</span>
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FFB300" stroke-width="1.8">
+              <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+              <path d="M2 17l10 5 10-5"/>
+              <path d="M2 12l10 5 10-5"/>
+            </svg>
+          </div>
+          <div>
+            <div class="item-title">${p.name}</div>
+            <div class="item-cat">${p.cat}</div>
+          </div>
+          <div class="item-bottom">
+            <span class="item-price">₹${p.price}</span>
+            <button type="button" class="add-btn" data-price="${p.price}">+ ADD</button>
+          </div>
+        </div>
+      `).join("");
+
+      picksGrid.querySelectorAll(".add-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          cartCount++;
+          cartTotal += Number(btn.dataset.price);
+          cartSummary.textContent = `${cartCount} ${cartCount === 1 ? "item" : "items"} • ₹${cartTotal}`;
+          cartToast.classList.add("show");
+        });
+      });
+    }
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchTerm = e.target.value.trim().toLowerCase();
+      renderItems();
+    });
+
+    renderCats();
+    renderItems();
+  </script>
+</body>
+</html>
