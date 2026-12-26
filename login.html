@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>QuickDrop - Login</title>
+  <link rel="stylesheet" href="css/theme.css" />
+  <style>
+    .top-brand {
+      padding: 20px 22px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .mini-logo {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 800;
+      font-size: 17px;
+    }
+
+    .mini-logo img {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+
+    .mini-logo span { color: var(--gold); }
+
+    .area-badge {
+      font-size: 11px;
+      color: var(--gold);
+      background: rgba(255, 179, 0, 0.1);
+      border: 1px solid rgba(255, 179, 0, 0.3);
+      padding: 5px 10px;
+      border-radius: 99px;
+      font-weight: 600;
+    }
+
+    .marquee-section {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      overflow: hidden;
+      mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+      -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 12px;
+      width: max-content;
+      animation: scrollLeft 18s linear infinite;
+    }
+
+    .marquee-track.reverse {
+      animation: scrollRight 21s linear infinite;
+    }
+
+    .dish-card {
+      width: 140px;
+      height: 112px;
+      border-radius: 18px;
+      background: linear-gradient(150deg, #1b1512, #111115);
+      border: 1px solid #2b231d;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .dish-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(255, 179, 0, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dish-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-white);
+    }
+
+    .dish-sub {
+      font-size: 11px;
+      color: var(--gold);
+      margin-top: 2px;
+    }
+
+    @keyframes scrollLeft {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    @keyframes scrollRight {
+      from { transform: translateX(-50%); }
+      to { transform: translateX(0); }
+    }
+
+    .login-sheet {
+      margin-top: auto;
+      background: linear-gradient(180deg, rgba(20, 20, 24, 0.94), #0d0d10);
+      border-top: 1px solid var(--border);
+      border-radius: 28px 28px 0 0;
+      padding: 28px 22px 34px;
+    }
+
+    .login-sheet h2 {
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .login-sheet p {
+      margin-top: 6px;
+      font-size: 13px;
+      color: var(--text-gray);
+    }
+
+    .input-label {
+      display: block;
+      margin-top: 22px;
+      margin-bottom: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #d1d1db;
+    }
+
+    .phone-box {
+      display: flex;
+      align-items: center;
+      height: 56px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 0 14px;
+      gap: 10px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .phone-box:focus-within {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(255, 179, 0, 0.14);
+    }
+
+    .country-code {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding-right: 10px;
+      border-right: 1px solid var(--border);
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--text-white);
+      user-select: none;
+    }
+
+    .phone-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text-white);
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+
+    .phone-input::placeholder {
+      color: #5d5d6b;
+      font-weight: 400;
+      letter-spacing: 0;
+    }
+
+    .terms {
+      margin-top: 16px;
+      text-align: center;
+      font-size: 11px;
+      color: var(--text-gray);
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="top-brand">
+      <div class="mini-logo">
+        <img src="assets/qlogo.png" alt="QuickDrop" />
+        Quick<span>Drop</span>
+      </div>
+      <div class="area-badge">Kudavasal Express</div>
+    </header>
+
+    <section class="marquee-section" aria-hidden="true">
+      <div class="marquee-track" id="row1"></div>
+      <div class="marquee-track reverse" id="row2"></div>
+    </section>
+
+    <section class="login-sheet">
+      <h2>Cravings to Essentials,<br/>Delivered in Minutes</h2>
+      <p>Fast login with your mobile number</p>
+
+      <label class="input-label" for="mobileInput">Enter your mobile number</label>
+      <div class="phone-box">
+        <div class="country-code">
+          <svg width="22" height="15" viewBox="0 0 24 16">
+            <rect width="24" height="5.33" fill="#FF9933"/>
+            <rect y="5.33" width="24" height="5.33" fill="#FFFFFF"/>
+            <rect y="10.66" width="24" height="5.34" fill="#138808"/>
+            <circle cx="12" cy="8" r="1.8" stroke="#000080" stroke-width="0.8" fill="none"/>
+          </svg>
+          <span>+91</span>
+        </div>
+        <input
+          type="tel"
+          id="mobileInput"
+          class="phone-input"
+          placeholder="10-digit mobile number"
+          maxlength="10"
+          inputmode="numeric"
+          autocomplete="tel-national"
+        />
+      </div>
+
+      <button id="sendOtpBtn" class="btn-primary" style="margin-top: 20px;" disabled>
+        Send OTP
+      </button>
+
+      <p class="terms">By continuing, you agree to QuickDrop Terms of Service & Privacy Policy.</p>
+    </section>
+  </main>
+
+  <script>
+    const dishesRow1 = [
+      { name: "Chicken Biryani", sub: "From ₹149", icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFB300" stroke-width="2"><path d="M4 11h16a8 8 0 0 1-16 0Z"/><path d="M8 7c0-1.5 1-2 1-3M12 7c0-1.5 1-2 1-3M16 7c0-1.5 1-2 1-3"/></svg>` },
+      { name: "Crispy Burger", sub: "From ₹99", icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF5500" stroke-width="2"><path d="M4 11h16c0-4-3.5-7-8-7s-8 3-8 7Z"/><path d="M3 15h18"/><path d="M5 15v2a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-2"/></svg>` },
+      { name: "Parotta & Salna", sub: "From ₹40", icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFB300" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/></svg>` },
+      { name: "Cheese Pizza", sub: "From ₹139", icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF5500" stroke-width="2"><path d="M12 3 21 20H3L12 3Z"/><circle cx="12" cy="14" r="1.5" fill="#FFB300"/></svg>` }
+    ];
+
+    const dishesRow2 = [
+      { name: "Fresh Groceries", sub: "15 mins", icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFB300" stroke-width="2"><path d="M6 8h12l-1 11H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>` },
+      { name: "Medicines", sub: "24/7 Care", icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF5500" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg>` },
+      { name: "Birthday Cakes", sub: "Fresh Baked", icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFB300" stroke-width="2"><path d="M4 13h16v7H4z"/><path d="M12 6v4"/></svg>` },
+      { name: "Hot Dosai", sub: "From ₹55", icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF5500" stroke-width="2"><ellipse cx="12" cy="13" rx="9" ry="5"/><path d="M6 13h12"/></svg>` }
+    ];
+
+    function buildRow(el, list) {
+      const doubled = [...list, ...list];
+      el.innerHTML = doubled.map(d => `
+        <div class="dish-card">
+          <div class="dish-icon">${d.icon}</div>
+          <div>
+            <div class="dish-name">${d.name}</div>
+            <div class="dish-sub">${d.sub}</div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    buildRow(document.getElementById("row1"), dishesRow1);
+    buildRow(document.getElementById("row2"), dishesRow2);
+
+    const mobileInput = document.getElementById("mobileInput");
+    const sendOtpBtn = document.getElementById("sendOtpBtn");
+
+    const savedPhone = sessionStorage.getItem("qd_phone");
+    if (savedPhone) {
+      mobileInput.value = savedPhone;
+      sendOtpBtn.disabled = savedPhone.length !== 10;
+    }
+
+    mobileInput.addEventListener("input", () => {
+      mobileInput.value = mobileInput.value.replace(/\D/g, "").slice(0, 10);
+      sendOtpBtn.disabled = mobileInput.value.length !== 10;
+    });
+
+    sendOtpBtn.addEventListener("click", () => {
+      if (mobileInput.value.length === 10) {
+        sessionStorage.setItem("qd_phone", mobileInput.value);
+        window.location.href = "otp.html";
+      }
+    });
+  </script>
+</body>
+</html>
