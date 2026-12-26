@@ -1,15 +1,48 @@
 :root {
+  --bg-page: #000000;
   --bg-black: #08080a;
   --bg-glow: #290c03;
   --surface: #141418;
+  --surface-card: #141418;
   --surface-light: #1e1e25;
   --border: #2a2a33;
   --gold: #ffb300;
   --orange: #ff5500;
   --red: #e51919;
   --text-white: #ffffff;
+  --text-primary: #ffffff;
   --text-gray: #9a9aa6;
   --success: #22c55e;
+  --nav-bg: rgba(20, 20, 25, 0.96);
+  --nav-shadow: 0 -4px 20px rgba(0, 0, 0, 0.45);
+  --card-visual-bg: radial-gradient(circle at center, #2d180a, #101014);
+  --card-visual-border: #2b211a;
+  --cat-active-bg: #2b1507;
+  --add-btn-bg: rgba(255, 179, 0, 0.12);
+}
+
+/* Pure White Light Theme (வெயிலில் தெளிவாகப் பார்க்க) */
+[data-theme="light"] {
+  --bg-page: #f0f2f5;
+  --bg-black: #ffffff;
+  --bg-glow: #ffffff;
+  --surface: #f5f6f8;
+  --surface-card: #ffffff;
+  --surface-light: #ebedf2;
+  --border: #e4e6ec;
+  --gold: #d96b00;
+  --orange: #ff5500;
+  --red: #e51919;
+  --text-white: #111216;
+  --text-primary: #111216;
+  --text-gray: #5e6370;
+  --success: #16a34a;
+  --nav-bg: #ffffff;
+  --nav-shadow: 0 6px 24px rgba(17, 18, 22, 0.08);
+  --card-visual-bg: linear-gradient(145deg, #fff6ec, #ffedd8);
+  --card-visual-border: #f5dfc6;
+  --cat-active-bg: #fff3e3;
+  --add-btn-bg: #fff5e6;
 }
 
 * {
@@ -21,13 +54,22 @@
 }
 
 html, body {
-  background: #000000;
-  color: var(--text-white);
+  background: var(--bg-page);
+  color: var(--text-primary);
   min-height: 100dvh;
   display: flex;
   justify-content: center;
   align-items: center;
   overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* ஸ்கிரீன் முழுசா லாக் ஆகும் பக்கங்களுக்கு (Home, Splash) */
+body.viewport-locked {
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior: none;
 }
 
 .app-shell {
@@ -39,21 +81,30 @@ html, body {
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  animation: pageFadeIn 0.35s ease;
+  animation: pageFadeIn 0.3s ease;
+  transition: background 0.25s ease;
+}
+
+.app-shell.locked-shell {
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow: hidden;
 }
 
 @media (min-width: 460px) {
-  .app-shell {
+  .app-shell,
+  .app-shell.locked-shell {
+    height: 840px;
     min-height: 840px;
     max-height: 900px;
     border-radius: 36px;
-    border: 1px solid #26262e;
-    box-shadow: 0 25px 80px rgba(255, 85, 0, 0.16);
+    border: 1px solid var(--border);
+    box-shadow: 0 25px 80px rgba(255, 85, 0, 0.14);
   }
 }
 
 @keyframes pageFadeIn {
-  from { opacity: 0; transform: translateY(8px); }
+  from { opacity: 0; transform: translateY(6px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
@@ -69,7 +120,7 @@ html, body {
   letter-spacing: 0.3px;
   cursor: pointer;
   transition: transform 0.15s ease, opacity 0.2s ease, box-shadow 0.2s ease;
-  box-shadow: 0 8px 24px rgba(255, 85, 0, 0.32);
+  box-shadow: 0 8px 24px rgba(255, 85, 0, 0.28);
 }
 
 .btn-primary:active {
@@ -78,7 +129,7 @@ html, body {
 
 .btn-primary:disabled {
   background: var(--surface-light);
-  color: #555563;
+  color: var(--text-gray);
   box-shadow: none;
   cursor: not-allowed;
 }
@@ -89,6 +140,7 @@ html, body {
   border-radius: 12px;
   background: var(--surface);
   border: 1px solid var(--border);
+  color: var(--text-primary);
   display: flex;
   align-items: center;
   justify-content: center;
