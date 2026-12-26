@@ -1,0 +1,106 @@
+:root {
+  --bg-black: #08080a;
+  --bg-glow: #290c03;
+  --surface: #141418;
+  --surface-light: #1e1e25;
+  --border: #2a2a33;
+  --gold: #ffb300;
+  --orange: #ff5500;
+  --red: #e51919;
+  --text-white: #ffffff;
+  --text-gray: #9a9aa6;
+  --success: #22c55e;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+html, body {
+  background: #000000;
+  color: var(--text-white);
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+}
+
+.app-shell {
+  width: 100%;
+  max-width: 430px;
+  min-height: 100dvh;
+  background: radial-gradient(circle at top right, var(--bg-glow) 0%, var(--bg-black) 46%);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  animation: pageFadeIn 0.35s ease;
+}
+
+@media (min-width: 460px) {
+  .app-shell {
+    min-height: 840px;
+    max-height: 900px;
+    border-radius: 36px;
+    border: 1px solid #26262e;
+    box-shadow: 0 25px 80px rgba(255, 85, 0, 0.16);
+  }
+}
+
+@keyframes pageFadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.btn-primary {
+  width: 100%;
+  height: 54px;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--orange), var(--red));
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 8px 24px rgba(255, 85, 0, 0.32);
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+.btn-primary:disabled {
+  background: var(--surface-light);
+  color: #555563;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.back-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+
+.shake {
+  animation: shake 0.35s ease;
+}
