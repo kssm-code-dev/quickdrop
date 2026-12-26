@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>QuickDrop - Select Area</title>
+  <link rel="stylesheet" href="css/theme.css" />
+  <style>
+    .wrap {
+      flex: 1;
+      padding: 24px 22px 34px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .step-pill {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold);
+      background: rgba(255, 179, 0, 0.12);
+      border: 1px solid rgba(255, 179, 0, 0.3);
+      padding: 5px 12px;
+      border-radius: 99px;
+    }
+
+    h2 {
+      margin-top: 22px;
+      font-size: 25px;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .sub {
+      margin-top: 8px;
+      font-size: 14px;
+      color: var(--text-gray);
+    }
+
+    .area-grid {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .area-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 22px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      color: var(--text-white);
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    .area-card:active {
+      transform: scale(0.97);
+    }
+
+    .area-card.selected {
+      background: linear-gradient(155deg, #2d1406, #18110b);
+      border-color: var(--gold);
+      box-shadow: 0 10px 28px rgba(255, 179, 0, 0.18);
+    }
+
+    .pin-circle {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: #1f1f26;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease;
+    }
+
+    .area-card.selected .pin-circle {
+      background: rgba(255, 179, 0, 0.18);
+    }
+
+    .area-ta {
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .area-en {
+      font-size: 12px;
+      color: var(--text-gray);
+    }
+
+    .area-card.selected .area-ta {
+      color: var(--gold);
+    }
+
+    .check-dot {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--gold);
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .area-card.selected .check-dot {
+      display: flex;
+    }
+
+    .footer { margin-top: auto; }
+  </style>
+</head>
+<body>
+  <main class="app-shell">
+    <div class="wrap">
+      <div class="top-row">
+        <button class="back-btn" id="backBtn" aria-label="Back">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 18l-6-6 6-6"/>
+          </svg>
+        </button>
+        <div class="step-pill">STEP 2 OF 2</div>
+      </div>
+
+      <h2>Select your delivery<br/>location</h2>
+      <p class="sub">Specialized express delivery across Kudavasal zones</p>
+
+      <div class="area-grid" id="areaGrid"></div>
+
+      <div class="footer">
+        <button id="continueBtn" class="btn-primary" disabled>Continue to Home</button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const areas = [
+      { ta: "அத்திக்கடை", en: "Athikkadai" },
+      { ta: "குடவாசல்", en: "Kudavasal" },
+      { ta: "ஓகை", en: "Ogai" },
+      { ta: "மூலங்குடி", en: "Moolangudi" }
+    ];
+
+    const grid = document.getElementById("areaGrid");
+    const continueBtn = document.getElementById("continueBtn");
+    let selectedArea = sessionStorage.getItem("qd_area") || "";
+
+    document.getElementById("backBtn").addEventListener("click", () => {
+      window.location.href = "name.html";
+    });
+
+    function renderAreas() {
+      grid.innerHTML = areas.map(a => {
+        const isSel = selectedArea === a.ta;
+        return `
+          <button type="button" class="area-card ${isSel ? "selected" : ""}" data-area="${a.ta}">
+            <div class="check-dot">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#08080A" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 6 9 17l-5-5"/>
+              </svg>
+            </div>
+            <div class="pin-circle">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="${isSel ? "#FFB300" : "#9A9AA6"}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+            </div>
+            <div class="area-ta">${a.ta}</div>
+            <div class="area-en">${a.en}</div>
+          </button>
+        `;
+      }).join("");
+
+      continueBtn.disabled = !selectedArea;
+
+      grid.querySelectorAll(".area-card").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectedArea = btn.dataset.area;
+          renderAreas();
+        });
+      });
+    }
+
+    renderAreas();
+
+    continueBtn.addEventListener("click", () => {
+      if (selectedArea) {
+        sessionStorage.setItem("qd_area", selectedArea);
+        window.location.href = "home.html";
+      }
+    });
+  </script>
+</body>
+</html>
