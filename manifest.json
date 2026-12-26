@@ -1,0 +1,18 @@
+{
+  "name": "QuickDrop",
+  "short_name": "QuickDrop",
+  "description": "Hyperlocal Express Delivery for Kudavasal",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#08080a",
+  "theme_color": "#08080a",
+  "icons": [
+    {
+      "src": "assets/qlogo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
